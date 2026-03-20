@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import { SessionProvider } from 'next-auth/react';
+import { Nav } from '@/components/nav';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -16,7 +17,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className={`${inter.className} antialiased`}>
         <SessionProvider>
           <div className="min-h-screen bg-gray-50">
-            {children}
+            <Nav />
+            <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+              {children}
+            </main>
           </div>
         </SessionProvider>
       </body>
